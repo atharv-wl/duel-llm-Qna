@@ -1,0 +1,21 @@
+{
+  "subject": "linear algebra",
+  "num_pairs": 3,
+  "pairs": [
+    {
+      "id": 1,
+      "question": "What is the main difference between a vector space and a subspace in linear algebra?",
+      "answer": "The main difference between a vector space and a subspace in linear algebra is that a subspace is a subset of a vector space that also satisfies the properties of a vector space. A vector space is a set of vectors with operations of addition and scalar multiplication that satisfy certain axioms, while a subspace is a subset of this set that is closed under these operations. For example, the set of all vectors in 3-dimensional space is a vector space, and the set of all vectors in the xy-plane is a subspace of this vector space. This subset satisfies the properties of a vector space, making it a subspace."
+    },
+    {
+      "id": 2,
+      "question": "What is an example of how linear algebra is used in computer graphics to perform transformations on images and objects?",
+      "answer": "Linear algebra is used in computer graphics to perform transformations on images and objects through matrix operations. For example, a 2D image can be rotated, scaled, or translated using a transformation matrix, which is a mathematical representation of the desired operation. By multiplying the image's coordinate points by the transformation matrix, the image can be transformed accordingly, such as rotating a picture by 90 degrees or scaling a 3D model to fit within a scene. This application of linear algebra enables efficient and precise manipulation of visual elements in computer graphics."
+    },
+    {
+      "id": 3,
+      "question": "What is the main difference between a vector space and a subspace in linear algebra",
+      "answer": "The main difference between a vector space and a subspace in linear algebra is that a subspace is a subset of a vector space that also satisfies the properties of a vector space. In other words, a subspace is a smaller space within a larger vector space that is closed under addition and scalar multiplication. For example, the set of all linear combinations of two vectors in a three-dimensional vector space forms a subspace, as it satisfies all the properties of a vector space. This subset is a subspace because it is closed under the operations of the original vector space."
+    }
+  ]
+}

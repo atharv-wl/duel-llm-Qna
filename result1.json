@@ -1,0 +1,21 @@
+{
+  "subject": "linear algebra",
+  "num_pairs": 3,
+  "pairs": [
+    {
+      "id": 1,
+      "question": "What is the primary difference between a vector space and a subspace in linear algebra?",
+      "answer": "The primary difference between a vector space and a subspace in linear algebra is that a subspace is a subset of a vector space that also satisfies the properties of a vector space under the same operations. In other words, a subspace is a smaller space within a larger vector space, inheriting its operations and properties. For example, the set of all two-dimensional vectors is a vector space, while the set of all two-dimensional vectors with a zero z-component is a subspace of that vector space. This distinction is crucial in understanding linear algebra concepts and applications."
+    },
+    {
+      "id": 2,
+      "question": "How can linear transformations and matrix operations be used to perform image compression and reconstruction in digital photography, and what are the trade-offs between compression ratio and image quality in this application?",
+      "answer": "Linear transformations and matrix operations can be used to perform image compression and reconstruction in digital photography by representing images as matrices and applying techniques such as singular value decomposition (SVD) or discrete cosine transform (DCT) to reduce the dimensionality of the data. This process allows for the removal of redundant or unnecessary information, resulting in a compressed image. However, the trade-off is that higher compression ratios often come at the cost of reduced image quality, as more data is discarded and the reconstructed image may appear pixelated or lose fine details. For example, JPEG compression uses DCT to achieve high compression ratios, but may introduce artifacts such as blockiness or blurring at high compression levels."
+    },
+    {
+      "id": 3,
+      "question": "What is the relationship between the minimal polynomial and the characteristic polynomial of a linear transformation, and how does this relationship inform our understanding of the transformation's diagonalizability?",
+      "answer": "The minimal polynomial and characteristic polynomial of a linear transformation are related in that the minimal polynomial divides the characteristic polynomial. This relationship informs our understanding of the transformation's diagonalizability because if the minimal polynomial splits into distinct linear factors, then the transformation is diagonalizable. For instance, consider a transformation with characteristic polynomial $(x-1)(x-2)$; if its minimal polynomial is also $(x-1)(x-2)$, then it is diagonalizable, but if the minimal polynomial is $(x-1)^2(x-2)$, it may not be diagonalizable. This distinction highlights the importance of the minimal polynomial in determining diagonalizability."
+    }
+  ]
+}

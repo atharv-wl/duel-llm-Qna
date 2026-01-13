@@ -198,12 +198,13 @@ class AnswerAgent:
         
         logger.info(f"AnswerAgent initialized with Groq model: {self.model}")
     
-    def generate_answer(self, question: str) -> str:
+    def generate_answer(self, question: str, difficulty: str = "medium") -> str:
         """
         Generate a concise answer to the given question.
         
         Args:
             question: The question to answer
+            difficulty: Difficulty level ("easy", "medium", or "hard") to adjust answer complexity
             
         Returns:
             A well-structured answer string
@@ -215,17 +216,25 @@ class AnswerAgent:
         if not question or not question.strip():
             raise ValueError("Question cannot be empty")
         
+        # Adjust answer style based on difficulty
+        if difficulty == "easy":
+            complexity_hint = "Use simple language and basic explanations suitable for beginners. Include a relatable example."
+        elif difficulty == "hard":
+            complexity_hint = "Provide a detailed, technical explanation with advanced concepts and nuances. You may include multiple aspects or edge cases."
+        else:  # medium
+            complexity_hint = "Provide a balanced explanation with moderate detail. You may use a simple example if helpful."
+        
         # Build the prompt
         system_message = (
-            "You are a knowledgeable assistant that provides clear, concise answers. "
-            "Your answers are well-structured and directly address the question."
+            f"You are a knowledgeable assistant that provides clear, {difficulty}-level answers. "
+            f"Your answers are well-structured and directly address the question."
         )
         
         user_message = (
             f"Question: {question}\n\n"
-            f"Provide a concise, well-structured answer. "
-            f"Directly address the question, in 2–4 sentences or a short paragraph. "
-            f"You may use a simple example if helpful. "
+            f"{complexity_hint}\n"
+            f"Provide a concise, well-structured answer in 2–4 sentences or a short paragraph. "
+            f"Directly address the question. "
             f"Return ONLY the answer text, without numbering or additional commentary."
         )
         
@@ -323,8 +332,8 @@ async def run_qa_session(
             )
             logger.info(f"Question {i} generated")
             
-            # Generate answer
-            answer = answer_agent.generate_answer(question=question)
+            # Generate answer with the same difficulty as the question
+            answer = answer_agent.generate_answer(question=question, difficulty=current_difficulty)
             logger.info(f"Answer {i} generated")
             
             # Append to pairs
