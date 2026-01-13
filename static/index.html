@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual-LLM Q&A Agents</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Dual-LLM Q&A Agents</h1>
+            <p class="subtitle">Generate intelligent question-answer pairs using AI agents</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Form -->
+            <div class="card input-section">
+                <h2>Generate Q&A Pairs</h2>
+                <form id="qaForm">
+                    <div class="form-group">
+                        <label for="subject">
+                            <span class="label-text">Subject Topic</span>
+                            <span class="label-hint">What should the AI ask questions about?</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="subject" 
+                            name="subject" 
+                            placeholder="e.g., Python programming, Machine Learning, Web Development"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="num_pairs">
+                                <span class="label-text">Number of Q&A Pairs</span>
+                            </label>
+                            <input 
+                                type="number" 
+                                id="num_pairs" 
+                                name="num_pairs" 
+                                min="1" 
+                                max="50" 
+                                value="3"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="difficulty">
+                                <span class="label-text">Difficulty Level</span>
+                            </label>
+                            <select id="difficulty" name="difficulty">
+                                <option value="easy">Easy</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="generateBtn">
+                        <span class="btn-text">Generate Q&A Pairs</span>
+                        <span class="btn-icon">✨</span>
+                    </button>
+                </form>
+
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Generating Q&A pairs... This may take a few seconds.</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message hidden"></div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card results-section hidden" id="resultsSection">
+                <div class="results-header">
+                    <h2>Generated Q&A Pairs</h2>
+                    <div class="results-meta">
+                        <span id="resultSubject"></span>
+                        <span id="resultCount"></span>
+                    </div>
+                </div>
+
+                <div id="qaResults" class="qa-list"></div>
+
+                <button class="btn-secondary" id="downloadBtn">
+                    📥 Download Results as JSON
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by Groq AI • Built with FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
